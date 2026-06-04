@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客户案例知识库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F4F1EA;--card:#FBFAF6;--ink:#1C1B19;--ink-soft:#56524A;--ink-faint:#8C877B;
+    --line:#E2DBCC;--line-strong:#D2C9B6;--accent:#B4451F;--accent-deep:#8A3417;--teal:#14655B;
+    --shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.06);
+    --shadow-lift:0 2px 4px rgba(28,27,25,.06),0 20px 44px rgba(28,27,25,.13)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(120% 80% at 100% 0%,rgba(180,69,31,.05),transparent 50%),radial-gradient(100% 70% at 0% 100%,rgba(20,101,91,.05),transparent 45%),var(--paper)}
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+
+  /* 顶部导航（各页通用） */
+  .topnav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 40px;background:rgba(244,241,234,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand .glyph{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--paper);font-family:'Fraunces',serif;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .brand b{font-family:'Fraunces',serif;font-weight:600;font-size:16px;letter-spacing:-.01em}
+  .navlinks{display:flex;align-items:center;gap:6px}
+  .nl{font-size:14px;color:var(--ink-soft);text-decoration:none;padding:8px 14px;border-radius:9px;transition:.15s}
+  .nl:hover{background:rgba(210,201,182,.4);color:var(--ink)}
+  .nl.active{color:var(--ink);font-weight:500}
+  .nl-btn{font-size:14px;text-decoration:none;background:var(--accent);color:#fff;padding:9px 16px;border-radius:10px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .nl-btn:hover{background:var(--accent-deep)}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:38px 40px 70px}
+  header{margin-bottom:30px}
+  .mark{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  h1.title{font-family:'Fraunces',serif;font-weight:600;font-size:36px;letter-spacing:-.02em;line-height:1.05}
+  header p{font-size:14.5px;color:var(--ink-soft);margin-top:10px}
+
+  .sync{display:none;align-items:center;gap:14px;flex-wrap:wrap;background:#FFF6E9;border:1px solid #E8C99A;border-radius:12px;padding:12px 18px;margin:22px 0 0;font-size:13.5px;color:var(--accent-deep)}
+  .sync.show{display:flex}
+  .sync .grow{flex:1;min-width:180px}
+  .btn-sm{font-family:inherit;font-size:13px;cursor:pointer;border-radius:9px;padding:8px 14px;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:.15s}
+  .btn-sm:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+  .btn-ghost{background:none;color:var(--accent-deep);border-color:#E8C99A}
+  .btn-ghost:hover{background:rgba(180,69,31,.06)}
+
+  .search-wrap{position:relative;margin:26px 0 22px}
+  .search-wrap svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink-faint)}
+  .search{width:100%;font-family:inherit;font-size:15px;color:var(--ink);padding:13px 16px 13px 42px;border:1px solid var(--line-strong);border-radius:12px;background:var(--card);transition:.15s}
+  .search::placeholder{color:var(--ink-faint)}
+  .search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,69,31,.12)}
+
+  .filter-block{margin-bottom:14px}
+  .filter-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:9px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:inherit;font-size:13px;cursor:pointer;padding:6px 14px;border-radius:30px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft);transition:.15s}
+  .chip:hover{border-color:var(--ink-soft);color:var(--ink)}
+  .chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip.scenario.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  .result-meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-faint);margin:24px 0 18px;display:flex;gap:10px;align-items:center}
+  .clear-link{color:var(--accent);cursor:pointer;border-bottom:1px solid transparent}
+  .clear-link:hover{border-color:var(--accent)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .case{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:var(--shadow);cursor:pointer;position:relative;transition:transform .18s,box-shadow .18s,border-color .18s;animation:rise .4s ease backwards}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .case:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift);border-color:var(--line-strong)}
+  .cover{height:148px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .cover .ph{font-family:'Fraunces',serif;font-size:46px;font-weight:600;opacity:.55}
+  .cover .ph-label{position:absolute;left:14px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+  .card-actions{position:absolute;top:10px;right:10px;display:flex;gap:6px;opacity:0;transition:.15s;z-index:3}
+  .case:hover .card-actions{opacity:1}
+  .act{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;background:rgba(251,250,246,.92);color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(28,27,25,.15);transition:.15s}
+  .act:hover{color:#fff}.act.edit:hover{background:var(--teal)}.act.del:hover{background:var(--accent)}
+  .case-body{padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .badge{align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;padding:3px 11px;border-radius:30px;background:rgba(180,69,31,.1);color:var(--accent-deep)}
+  .case h3{font-family:'Fraunces',serif;font-weight:600;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+  .case .sum{font-size:13.5px;color:var(--ink-soft);line-height:1.55}
+  .metrics{display:flex;gap:20px;margin:2px 0}
+  .metric .v{font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:var(--teal)}
+  .metric .l{font-size:11px;color:var(--ink-faint);margin-top:1px}
+  .mini-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .mini-tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-faint);border:1px solid var(--line);padding:2px 8px;border-radius:5px}
+  .case-foot{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-faint)}
+  .case-foot .go{color:var(--accent);display:flex;align-items:center;gap:4px}
+  .case:hover .go{gap:7px}
+
+  .empty{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--ink-faint)}
+  .empty .big{font-family:'Fraunces',serif;font-size:22px;color:var(--ink-soft);margin-bottom:8px}
+
+  @media(max-width:640px){.topnav{padding:12px 18px}.wrap{padding:28px 18px 50px}h1.title{font-size:29px}.brand b{display:none}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html"><span class="glyph">悟</span><b>悟空 · 最佳实践</b></a>
+  <div class="navlinks">
+    <a class="nl active" href="index.html">案例库</a>
+    <a class="nl" href="dashboard.html">仪表盘</a>
+    <a class="nl-btn" href="add.html">＋ 新增案例</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <div class="mark">Solution Case Library</div>
+    <h1 class="title">最佳实践案例库</h1>
+  </header>
+
+  <div class="sync" id="syncBar">
+    <span class="grow">本地有 <b id="changeCount">0</b> 处未导出的改动（仅保存在当前浏览器）。导出后替换 <code>data/cases.js</code> 提交，团队即可同步。</span>
+    <button class="btn-sm" onclick="KB.exportCasesJs()">导出 data/cases.js</button>
+    <button class="btn-sm btn-ghost" onclick="if(confirm('确定丢弃本地改动？此操作不可撤销。')){KB.clearLocal();render()}">丢弃本地改动</button>
+  </div>
+
+  <div class="search-wrap">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="search" class="search" placeholder="搜索客户、场景、关键词……">
+  </div>
+  <div class="filter-block"><div class="filter-label">按行业</div><div class="chips" id="industryChips"></div></div>
+  <div class="filter-block"><div class="filter-label">按覆盖场景（可多选）</div><div class="chips" id="scenarioChips"></div></div>
+
+  <div class="result-meta" id="resultMeta"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script src="data/cases.js"></script>
+<script src="assets/store.js"></script>
+<script>
+const TINTS={"金融":["#E3EDEA","#0F6E56"],"制造":["#FAEEDA","#854F0B"],"互联网":["#E6F1FB","#185FA5"],"零售电商":["#FBEAF0","#993556"],"医疗":["#E2F0F2","#1C6E78"],"物流":["#ECEAF6","#4B3F8F"],"教育":["#FBF2DD","#8A6A12"],"政务":["#E7EEF8","#2C5AA0"],"法律":["#EFEAF2","#6B4A86"],"酒旅餐饮":["#FBEBE2","#B0521E"]};
+let activeIndustry=null, activeScenarios=new Set(), query="";
+
+function chips(){
+  const inds=[...new Set(KB.effectiveCases().map(c=>c.industry))];
+  document.getElementById("industryChips").innerHTML=
+    `<button class="chip ${activeIndustry===null?'active':''}" onclick="setIndustry(null)">全部</button>`+
+    inds.map(i=>`<button class="chip ${activeIndustry===i?'active':''}" onclick="setIndustry('${i}')">${i}</button>`).join('');
+  const scen=[...new Set(KB.effectiveCases().flatMap(c=>c.scenarios))];
+  document.getElementById("scenarioChips").innerHTML=
+    scen.map(s=>`<button class="chip scenario ${activeScenarios.has(s)?'active':''}" onclick="toggleScenario('${s}')">${s}</button>`).join('');
+}
+function filtered(){
+  const q=query.trim().toLowerCase();
+  return KB.effectiveCases().filter(c=>{
+    if(activeIndustry&&c.industry!==activeIndustry)return false;
+    if(activeScenarios.size&&![...activeScenarios].every(s=>c.scenarios.includes(s)))return false;
+    if(q&&!(c.client+c.title+c.summary+c.industry+c.scenarios.join('')).toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+function cover(c){
+  const [bg,fg]=TINTS[c.industry]||["#ECE7DC","#8C877B"];
+  const ph=`<span class="ph">${(c.client||'·').replace(/^某/,'').charAt(0)}</span><span class="ph-label">案例概览图</span>`;
+  const img=c.cover?`<img src="${c.cover}" alt="${c.client} 案例概览" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:``;
+  return `<div class="cover" style="background:${bg};color:${fg}">${ph}${img}</div>`;
+}
+function renderGrid(){
+  const list=filtered(), grid=document.getElementById("grid");
+  const has=activeIndustry||activeScenarios.size||query;
+  document.getElementById("resultMeta").innerHTML=`共 ${list.length} 个案例`+(has?` · <a class="clear-link" onclick="resetAll()">清除筛选</a>`:``);
+  if(!list.length){grid.innerHTML=`<div class="empty"><div class="big">没有匹配的案例</div><div>换个条件，或 <a class="clear-link" onclick="resetAll()">清除筛选</a></div></div>`;return;}
+  grid.innerHTML=list.map((c,i)=>`
+    <article class="case" style="animation-delay:${i*.04}s" onclick="location.href='cases/${c.slug}.html'">
+      ${cover(c)}
+      <div class="card-actions" onclick="event.stopPropagation()">
+        <button class="act edit" title="编辑" onclick="location.href='add.html?edit=${encodeURIComponent(c.slug)}'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="act del" title="删除" onclick="removeCase('${c.slug}','${(c.client+' · '+c.title).replace(/'/g,'')}')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
+      </div>
+      <div class="case-body">
+        <span class="badge">${c.industry}</span>
+        <h3>${c.client} · ${c.title}</h3>
+        <p class="sum">${c.summary||''}</p>
+        <div class="metrics">${(c.metrics||[]).map(m=>`<div class="metric"><div class="v">${m.v}</div><div class="l">${m.l}</div></div>`).join('')}</div>
+        <div class="mini-tags">${(c.scenarios||[]).map(s=>`<span class="mini-tag">${s}</span>`).join('')}</div>
+        <div class="case-foot"><span>${c.owner||'—'} · ${(c.date||'').slice(0,7)}</span><span class="go">查看详情 →</span></div>
+      </div>
+    </article>`).join('');
+}
+function syncBar(){
+  const n=KB.localChangeCount();
+  document.getElementById("changeCount").textContent=n;
+  document.getElementById("syncBar").classList.toggle("show",n>0);
+}
+function render(){chips();renderGrid();syncBar();}
+function setIndustry(i){activeIndustry=i;render()}
+function toggleScenario(s){activeScenarios.has(s)?activeScenarios.delete(s):activeScenarios.add(s);render()}
+function resetAll(){activeIndustry=null;activeScenarios.clear();query="";document.getElementById("search").value="";render()}
+function removeCase(slug,name){
+  if(confirm('确定删除案例「'+name+'」？\n（删除仅在本地生效，导出 data/cases.js 提交后团队同步。详情页 HTML 文件需另行从 cases/ 删除。）')){
+    KB.deleteCase(slug);render();
+  }
+}
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value;renderGrid()});
+// 支持从仪表盘跳转预筛：index.html?industry=金融 或 ?scenario=数据中台
+(function(){
+  const p=new URLSearchParams(location.search);
+  const gi=p.get('industry'); if(gi) activeIndustry=gi;
+  const gs=p.get('scenario'); if(gs) activeScenarios.add(gs);
+})();
+render();
+</script>
+</body>
+</html>

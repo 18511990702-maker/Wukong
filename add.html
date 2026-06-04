@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新增案例 — 客户案例知识库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F4F1EA;--card:#FBFAF6;--ink:#1C1B19;--ink-soft:#56524A;--ink-faint:#8C877B;
+    --line:#E2DBCC;--line-strong:#D2C9B6;--accent:#B4451F;--accent-deep:#8A3417;--teal:#14655B;
+    --shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.06)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(120% 80% at 100% 0%,rgba(180,69,31,.05),transparent 50%),var(--paper)}
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  .topnav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(244,241,234,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand .glyph{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--paper);font-family:'Fraunces',serif;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .brand b{font-family:'Fraunces',serif;font-weight:600;font-size:16px;letter-spacing:-.01em}
+  .navlinks{display:flex;align-items:center;gap:6px}
+  .nl{font-size:14px;color:var(--ink-soft);text-decoration:none;padding:8px 14px;border-radius:9px;transition:.15s}
+  .nl:hover{background:rgba(210,201,182,.4);color:var(--ink)}.nl.active{color:var(--ink);font-weight:500}
+
+  .wrap{max-width:780px;margin:0 auto;padding:36px 32px 90px}
+  .mark{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  h1.title{font-family:'Fraunces',serif;font-weight:600;font-size:34px;letter-spacing:-.02em;line-height:1.05}
+  .intro{font-size:14px;color:var(--ink-soft);margin-top:10px}
+  .note{background:#FFF6E9;border:1px solid #E8C99A;border-radius:12px;padding:13px 18px;margin:22px 0 6px;font-size:13px;color:var(--accent-deep);line-height:1.6}
+
+  .group{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:20px;box-shadow:var(--shadow)}
+  .group h2{font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin-bottom:18px}
+  .group .gh{font-size:12.5px;color:var(--ink-faint);margin-bottom:18px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .field{margin-bottom:16px}.field:last-child{margin-bottom:0}
+  label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:7px}
+  label .req{color:var(--accent)}
+  input,select,textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);border-radius:10px;padding:11px 13px;transition:.15s}
+  textarea{resize:vertical;min-height:90px;line-height:1.6}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,69,31,.1)}
+  .help{font-size:11.5px;color:var(--ink-faint);margin-top:6px}
+  .metric-row{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-bottom:10px}
+  .ex-row{display:grid;grid-template-columns:88px 1fr 34px;gap:12px;align-items:center;margin-bottom:10px}
+  .ex-thumb{width:88px;height:62px;border:1.5px dashed var(--line-strong);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-faint);font-size:11px;overflow:hidden;background:var(--paper);text-align:center}
+  .ex-thumb:hover{border-color:var(--accent);color:var(--accent)}
+  .ex-thumb img{width:100%;height:100%;object-fit:cover}
+  .ex-cap{margin:0}
+  .ex-del{width:34px;height:34px;border:1px solid var(--line-strong);background:var(--card);border-radius:9px;cursor:pointer;color:var(--ink-faint);font-size:18px;line-height:1}
+  .ex-del:hover{border-color:var(--accent);color:var(--accent)}
+  .add-ex{margin-top:6px;font-family:inherit;font-size:13px;cursor:pointer;background:none;border:1px dashed var(--line-strong);border-radius:9px;padding:9px 14px;color:var(--ink-soft);transition:.15s}
+  .add-ex:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* 封面上传 */
+  .upload{border:1.5px dashed var(--line-strong);border-radius:12px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--ink-faint);font-size:13.5px;background:var(--paper);transition:.15s;overflow:hidden;text-align:center;padding:14px}
+  .upload:hover{border-color:var(--accent);color:var(--accent)}
+  .upload svg{opacity:.7}
+  .upload img{max-width:100%;max-height:240px;border-radius:8px;display:block}
+  .mini-clear{margin-top:8px;font-family:inherit;font-size:12.5px;color:var(--ink-faint);background:none;border:none;cursor:pointer;text-decoration:underline}
+  .mini-clear:hover{color:var(--accent)}
+
+  .actions{position:sticky;bottom:0;margin-top:26px;padding:16px 0;background:linear-gradient(transparent,var(--paper) 30%);display:flex;gap:12px;flex-wrap:wrap}
+  .btn{font-family:inherit;font-size:14px;cursor:pointer;border-radius:11px;padding:12px 20px;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:.15s}
+  .btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+  .btn.ghost{background:var(--card);color:var(--ink-soft);border-color:var(--line-strong)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .err{color:var(--accent);font-size:13px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html"><span class="glyph">悟</span><b>悟空 · 最佳实践</b></a>
+  <div class="navlinks">
+    <a class="nl" href="index.html">案例库</a>
+    <a class="nl" href="dashboard.html">仪表盘</a>
+    <a class="nl active" href="add.html">＋ 新增案例</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="mark" id="eyebrow">Add a case</div>
+  <h1 class="title" id="pageTitle">新增最佳实践案例</h1>
+
+  <div class="group">
+    <h2>基本信息</h2>
+    <div class="row">
+      <div class="field"><label>行业 <span class="req">*</span></label><select id="f_industry"></select></div>
+      <div class="field"><label>日期</label><input id="f_date" type="date"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>客户名 <span class="req">*</span></label><input id="f_client" placeholder="如 某股份制银行 / 醉清风"></div>
+      <div class="field"><label>案例标题 <span class="req">*</span></label><input id="f_title" placeholder="如 两地三中心容灾"></div>
+    </div>
+    <div class="field"><label>一句话简介</label><textarea id="f_summary" style="min-height:64px" placeholder="这个案例为客户解决了什么、带来什么价值"></textarea></div>
+    <div class="field"><label>覆盖场景</label><input id="f_scenarios" placeholder="用逗号分隔，如：高可用容灾, 降本优化"><div class="help">这些会成为可筛选的场景标签</div></div>
+    <div class="field">
+      <label>封面图（可选）</label>
+      <div class="upload" id="coverDrop" onclick="document.getElementById('coverFile').click()">
+        <div id="coverEmpty">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <div>点击上传封面图片<div class="help">建议横图（如 16:9），用作案例卡与详情页配图</div></div>
+        </div>
+        <img id="coverPreview" style="display:none" alt="封面预览">
+      </div>
+      <input type="file" id="coverFile" accept="image/*" style="display:none" onchange="onCoverPick(event)">
+      <button type="button" class="mini-clear" id="coverClear" style="display:none" onclick="clearCover()">移除图片</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>关键指标</h2>
+    <div class="gh">2~3 个最有冲击力的硬数字，案例卡和详情页顶部展示。</div>
+    <div class="metric-row"><input id="f_m0v" placeholder="值，如 <5min"><input id="f_m0l" placeholder="说明，如 RTO 恢复时间"></div>
+    <div class="metric-row"><input id="f_m1v" placeholder="值，如 99.99%"><input id="f_m1l" placeholder="说明，如 系统可用性"></div>
+    <div class="metric-row"><input id="f_m2v" placeholder="值（可留空）"><input id="f_m2l" placeholder="说明（可留空）"></div>
+  </div>
+
+  <div class="group">
+    <h2>详情内容</h2>
+    <div class="gh">每行一段；以 - 开头的行会渲染成要点列表。可留空，之后再补。</div>
+    <div class="field"><label>企业背景</label><textarea id="f_bg" placeholder="公司是谁、规模、行业地位、为什么要做这件事"></textarea></div>
+    <div class="field"><label>业务挑战</label><textarea id="f_challenge" placeholder="落地前的核心痛点与难题&#10;- 挑战一&#10;- 挑战二"></textarea></div>
+    <div class="field"><label>悟空解法</label><textarea id="f_solution" placeholder="用悟空怎么解决的、关键做法&#10;- 做法一&#10;- 做法二"></textarea></div>
+    <div class="field">
+      <label>实践示例（图片 + 文字注释）</label>
+      <div id="examples"></div>
+      <button type="button" class="add-ex" onclick="addExample()">＋ 添加一张示例</button>
+      <div class="help">点左侧方框上传截图，右侧填这张图说明什么；可加多张。</div>
+    </div>
+    <div class="field">
+      <label>人物证言</label>
+      <textarea id="f_quote" style="min-height:64px" placeholder="客户/负责人的原话"></textarea>
+      <div class="row" style="margin-top:10px">
+        <input id="f_quoteName" placeholder="姓名，如 王佳宇">
+        <input id="f_quoteTitle" placeholder="职务，如 CHO 兼 CAIO">
+      </div>
+    </div>
+    <div class="field"><label>可复用经验</label><textarea id="f_reuse" placeholder="下次遇到类似客户能直接抄什么&#10;- 经验一&#10;- 经验二"></textarea></div>
+  </div>
+
+  <div class="err" id="err"></div>
+  <div class="actions">
+    <button class="btn" onclick="save()">保存到案例库</button>
+    <button class="btn ghost" onclick="downloadDetail()">下载详情页 HTML</button>
+  </div>
+</div>
+
+<script src="data/cases.js"></script>
+<script src="assets/store.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const editSlug=new URLSearchParams(location.search).get('edit');
+let currentSlug = editSlug || ('kb-'+Date.now().toString(36));   // 文件名自动生成
+let coverData = "";                                              // 封面：dataURL 或已有路径
+
+const INDS=(typeof INDUSTRIES!=="undefined"&&INDUSTRIES&&INDUSTRIES.length)?INDUSTRIES:["金融","制造","互联网","零售电商","医疗","物流","酒旅餐饮"];
+$("f_industry").innerHTML=INDS.map(i=>`<option>${i}</option>`).join('');
+$("f_date").value=new Date().toISOString().slice(0,10);
+
+function showCover(){
+  const has=!!coverData;
+  $("coverPreview").src=has?coverData:"";
+  $("coverPreview").style.display=has?"block":"none";
+  $("coverEmpty").style.display=has?"none":"block";
+  $("coverClear").style.display=has?"inline-block":"none";
+}
+function onCoverPick(e){
+  const f=e.target.files&&e.target.files[0]; if(!f)return;
+  if(f.size>2*1024*1024){alert("图片偏大（>2MB），建议压缩后再上传，否则数据文件会变大。");}
+  const r=new FileReader();
+  r.onload=()=>{coverData=r.result;showCover();};
+  r.readAsDataURL(f);
+}
+function clearCover(){coverData="";$("coverFile").value="";showCover();}
+
+if(editSlug){
+  const c=KB.getCase(editSlug);
+  if(c){
+    $("eyebrow").textContent="Edit a case";
+    $("pageTitle").textContent="编辑案例";
+    document.title="编辑案例 — 客户案例知识库";
+    $("f_client").value=c.client||""; $("f_title").value=c.title||"";
+    $("f_industry").value=c.industry||INDS[0];
+    $("f_summary").value=c.summary||""; $("f_scenarios").value=(c.scenarios||[]).join(", ");
+    if(c.date)$("f_date").value=c.date;
+    coverData=c.cover||""; showCover();
+    (c.metrics||[]).forEach((m,i)=>{ if($("f_m"+i+"v")){$("f_m"+i+"v").value=m.v;$("f_m"+i+"l").value=m.l;} });
+  }
+}
+
+function gather(){
+  const metrics=[0,1,2].map(i=>({v:$("f_m"+i+"v").value.trim(),l:$("f_m"+i+"l").value.trim()})).filter(m=>m.v);
+  const scen=$("f_scenarios").value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+  return {slug:currentSlug, client:$("f_client").value.trim(), title:$("f_title").value.trim(),
+    industry:$("f_industry").value, scenarios:scen, summary:$("f_summary").value.trim(),
+    metrics, cover:coverData, owner:"", date:$("f_date").value};
+}
+function sections(){
+  const examples=[...document.querySelectorAll('#examples .ex-row')].map(row=>{
+    const img=row.querySelector('img'); const src=(img&&img.src&&img.src.indexOf('data:')===0)?img.src:'';
+    return {img:src, caption:row.querySelector('.ex-cap').value.trim()};
+  }).filter(e=>e.img||e.caption);
+  return {
+    bg:$("f_bg").value, challenge:$("f_challenge").value, solution:$("f_solution").value,
+    examples,
+    quote:{text:$("f_quote").value.trim(), name:$("f_quoteName").value.trim(), title:$("f_quoteTitle").value.trim()},
+    reuse:$("f_reuse").value
+  };
+}
+function exampleRow(){
+  const d=document.createElement('div'); d.className='ex-row';
+  d.innerHTML='<div class="ex-thumb" onclick="this.parentNode.querySelector(\'input[type=file]\').click()"><span class="ex-empty">＋ 图片</span><img style="display:none" alt=""></div>'
+    +'<input type="file" accept="image/*" style="display:none" onchange="onExImg(event)">'
+    +'<input class="ex-cap" placeholder="这张图说明什么（文字注释）">'
+    +'<button type="button" class="ex-del" title="移除" onclick="this.closest(\'.ex-row\').remove()">×</button>';
+  return d;
+}
+function addExample(){ $("examples").appendChild(exampleRow()); }
+function onExImg(e){
+  const f=e.target.files&&e.target.files[0]; if(!f)return;
+  if(f.size>2*1024*1024){alert("图片偏大（>2MB），建议压缩后再上传，否则生成的详情页会很大。");}
+  const row=e.target.closest('.ex-row'), img=row.querySelector('img'), empty=row.querySelector('.ex-empty');
+  const r=new FileReader(); r.onload=()=>{img.src=r.result;img.style.display='block';empty.style.display='none';}; r.readAsDataURL(f);
+}
+addExample();   // 默认给一行
+function validate(c){ if(!c.client)return "请填写客户名"; if(!c.title)return "请填写案例标题"; return ""; }
+function showErr(m){const e=$("err");e.textContent=m;e.style.display=m?"block":"none";if(m)e.scrollIntoView({behavior:"smooth"});}
+
+function save(){
+  const c=gather(), msg=validate(c);
+  if(msg)return showErr(msg);
+  showErr("");
+  KB.upsertCase(c);
+  alert("已保存到案例库（本地）。\n\n下一步：①点「下载详情页 HTML」把文件放进 cases/ 目录；②点「导出 data/cases.js」替换数据文件后提交，团队即可同步。");
+  location.href="index.html";
+}
+function downloadDetail(){
+  const c=gather(), msg=validate(c);
+  if(msg)return showErr(msg);
+  showErr("");
+  KB.download(c.slug+".html", KB.buildDetailHtml(c, sections()), "text/html;charset=utf-8");
+}
+</script>
+</body>
+</html>
